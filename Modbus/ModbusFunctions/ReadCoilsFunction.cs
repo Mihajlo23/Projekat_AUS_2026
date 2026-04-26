@@ -24,23 +24,23 @@ namespace Modbus.ModbusFunctions
         /// <inheritdoc/>
         public override byte[] PackRequest()
         {
-            ModbusWriteCommandParameters writeParameters = this.CommandParameters as ModbusWriteCommandParameters;
-            byte[] temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)writeParameters.TransactionId));
+            ModbusReadCommandParameters readParameters = this.CommandParameters as ModbusReadCommandParameters;
+            byte[] temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.TransactionId));
             byte[] bytes = new byte[12];
             bytes[0] = temp[0];
             bytes[1] = temp[1];
-            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)writeParameters.ProtocolId));
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.ProtocolId));
             bytes[2] = temp[0];
             bytes[3] = temp[1];
-            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)writeParameters.Length));
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.Length));
             bytes[4] = temp[0];
             bytes[5] = temp[1];
-            bytes[6] = writeParameters.UnitId;
-            bytes[7] = writeParameters.FunctionCode;
-            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)writeParameters.OutputAddress));
+            bytes[6] = readParameters.UnitId;
+            bytes[7] = readParameters.FunctionCode;
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.StartAddress));
             bytes[8] = temp[0];
             bytes[9] = temp[1];
-            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)writeParameters.Value));
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.Quantity));
             bytes[10] = temp[0];
             bytes[11] = temp[1];
             return bytes;
