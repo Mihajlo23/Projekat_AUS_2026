@@ -24,15 +24,41 @@ namespace Modbus.ModbusFunctions
         /// <inheritdoc />
         public override byte[] PackRequest()
         {
-            //TO DO: IMPLEMENT
-            throw new NotImplementedException();
+            ModbusReadCommandParameters readParameters = this.CommandParameters as ModbusReadCommandParameters;
+            byte[] temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.TransactionId));
+            byte[] bytes = new byte[12];
+            bytes[0] = temp[0];
+            bytes[1] = temp[1];
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.ProtocolId));
+            bytes[2] = temp[0];
+            bytes[3] = temp[1];
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.Length));
+            bytes[4] = temp[0];
+            bytes[5] = temp[1];
+            bytes[6] = readParameters.UnitId;
+            bytes[7] = readParameters.FunctionCode;
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.StartAddress));
+            bytes[8] = temp[0];
+            bytes[9] = temp[1];
+            temp = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)readParameters.Quantity));
+            bytes[10] = temp[0];
+            bytes[11] = temp[1];
+            return bytes;
         }
 
         /// <inheritdoc />
         public override Dictionary<Tuple<PointType, ushort>, ushort> ParseResponse(byte[] response)
         {
-            //TO DO: IMPLEMENT
-            throw new NotImplementedException();
+            Dictionary<Tuple<PointType, ushort>, ushort> dictionary = new Dictionary<Tuple<PointType, ushort>, ushort>();
+            ushort address = ((ModbusReadCommandParameters)CommandParameters).StartAddress;
+            int byteCount = response[8];
+            for (int i = 0; i < byteCount; i += 2)
+            {
+                Tuple<PointType, ushort> temp1 = new Tuple<PointType, ushort>(PointType.ANALOG_INPUT, address++);
+                ushort temp2 = (ushort)IPAddress.NetworkToHostOrder((short)BitConverter.ToUInt16(response, 9 + i));
+                dictionary.Add(temp1, temp2);
+            }
+            return dictionary;
         }
     }
 }
