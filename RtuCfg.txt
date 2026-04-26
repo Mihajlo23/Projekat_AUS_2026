@@ -1,0 +1,10 @@
+STA 101
+TCP 53424
+
+
+
+IN_REG   1 1100  0    0   1000     0  AI  @WaterLevel        1
+DO_REG   1 1400  0    0      1     0  DO  @StopSwitchState   2
+DO_REG   1 1402  0    0      1     0  DO  @VentilSwitchState 2
+DO_REG   2 1405  0    0      1     0  DO  @SwitchState       2
+HR_INT   1 4300  0    0    240   220  AO  @PowerLevel        1
