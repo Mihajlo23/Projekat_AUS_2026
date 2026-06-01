@@ -294,6 +294,76 @@ namespace dCom.Configuration
                 Int32.TryParse(configurationParameters[9], out temp);
                 AcquisitionInterval = temp;
             }
+
+            if (configurationParameters[10].Equals("#"))
+            {
+                scalingFactor = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[10], out doubleTemp);
+                scalingFactor = doubleTemp;
+            }
+
+            if (configurationParameters[11].Equals("#"))
+            {
+                Deviation = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[11], out doubleTemp);
+                Deviation = doubleTemp;
+            }
+
+            if (configurationParameters[12].Equals("#"))
+            {
+                EGU_Max = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[12], out doubleTemp);
+                EGU_Max = doubleTemp;
+            }
+
+            if (configurationParameters[13].Equals("#"))
+            {
+                EGU_Min = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[13], out doubleTemp);
+                EGU_Min = doubleTemp;
+            }
+
+            if (configurationParameters[14].Equals("#"))
+            {
+                AbnormalValue = 1;
+            }
+            else
+            {
+                Int32.TryParse(configurationParameters[14], out temp);
+                AbnormalValue = (ushort)temp;
+            }
+
+            if (configurationParameters[15].Equals("#"))
+            {
+                HighLimit = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[15], out doubleTemp);
+                HighLimit = doubleTemp;
+            }
+
+            if (configurationParameters[16].Equals("#"))
+            {
+                LowLimit = 1;
+            }
+            else
+            {
+                double.TryParse(configurationParameters[16], out doubleTemp);
+                LowLimit = doubleTemp;
+            }
         }
 
 		private PointType GetRegistryType(string registryTypeName)
