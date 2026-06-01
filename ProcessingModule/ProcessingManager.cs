@@ -44,6 +44,7 @@ namespace ProcessingModule
         {
             if (configItem.RegistryType == PointType.ANALOG_OUTPUT)
             {
+                value = eguConverter.ConvertToRaw(configItem.ScaleFactor, configItem.Deviation, value);
                 ExecuteAnalogCommand(configItem, transactionId, remoteUnitAddress, pointAddress, value);
             }
             else
