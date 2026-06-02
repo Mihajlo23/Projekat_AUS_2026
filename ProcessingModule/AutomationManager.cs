@@ -1,5 +1,6 @@
 ﻿using Common;
 using System;
+using System.Collections.Generic;
 using System.Threading;
 
 namespace ProcessingModule
@@ -60,9 +61,24 @@ namespace ProcessingModule
 
 		private void AutomationWorker_DoWork()
 		{
-			//while (!disposedValue)
-			//{
-			//}
+			EGUConverter eGUConverter = new EGUConverter();
+			PointIdentifier analogOut = new PointIdentifier(PointType.ANALOG_OUTPUT, 1000);
+			PointIdentifier digitalOut = new PointIdentifier(PointType.DIGITAL_OUTPUT, 3000);
+			List<PointIdentifier> pointList = new List<PointIdentifier> { analogOut, digitalOut};
+			while (!disposedValue)
+			{
+				List<IPoint> points = storage.GetPoints(pointList);
+				if (points[1].RawValue == 1)
+				{
+					double currentEgu = eGUConverter.ConvertToEGU(points[0].ConfigItem.ScaleFactor, points[0].ConfigItem.Deviation, points[0].RawValue);
+					processingManager.ExecuteWriteCommand(points[0].ConfigItem, configuration.GetTransactionId(), configuration.UnitAddress, 1000, (int)(currentEgu + 10));
+				}
+				double value = eGUConverter.ConvertToEGU(points[0].ConfigItem.ScaleFactor, points[0].ConfigItem.Deviation, points[0].RawValue);
+				if(value > points[0].ConfigItem.HighLimit)
+				{
+					processingManager.ExecuteWriteCommand(points[1].ConfigItem, configuration.GetTransactionId(), configuration.UnitAddress, 3000, 0);
+				}
+			}
 		}
 
 		#region IDisposable Support
